@@ -1,0 +1,6 @@
+[submodule "ALPR-Demo-Android"]
+	path = ALPR-Demo-Android
+	url = https://github.com/QazSmartVision-AI/ALPR-Demo-Android.git
+[submodule "ALPR-Demo-iOS"]
+	path = ALPR-Demo-iOS
+	url = https://github.com/QazSmartVision-AI/ALPR-Demo-iOS.git
