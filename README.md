@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.ai" width="480">
+<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.AI" width="480">
 
 # Vehicle Recognition SDK — Android, iOS
 
@@ -34,8 +34,8 @@ Everything runs on the device, with no network connection.
 
 | Path | Contents |
 | --- | --- |
-| `alprsdk-release.aar` | ALPR SDK for Android: arm64-v8a, armeabi-v7a, x86_64 and x86 native libraries, the models and the labels |
-| `ALPRSDK.xcframework` | ALPR SDK for iOS: device (arm64) and simulator (arm64 and x86_64) slices, the models and the labels |
+| `alprsdk-release.aar` | Vehicle Recognition SDK for Android: arm64-v8a, armeabi-v7a, x86_64 and x86 native libraries, the models and the labels |
+| `ALPRSDK.xcframework` | Vehicle Recognition SDK for iOS: device (arm64) and simulator (arm64 and x86_64) slices, the models and the labels |
 
 ## Options
 
@@ -138,7 +138,7 @@ The plate reader reads Latin-alphabet plates.
 
 ## Licenses
 
-The SDK needs a license for the `lpr` product (ALPR SDK). Pass it to `Alpr.create(context, license)` on Android or
+The SDK needs a license for the `lpr` product (Vehicle Recognition SDK). Pass it to `Alpr.create(context, license)` on Android or
 `ALPR(license:)` on iOS, as a string that starts with `QSVL1.`. Each license covers one platform, and one or more
 application IDs (Android) or bundle identifiers (iOS). The sample apps include development licenses so they run as soon
 as you build them, but those licenses don't unlock your own app.
@@ -159,7 +159,7 @@ with your company name and work email. The sign-in code arrives by email. Then:
 
 **Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
 [info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms you need, and your application
-IDs or bundle identifiers. Our team issues the license after payment, and it appears in your License history.
+IDs or bundle identifiers. Our team issues the license after payment.
 
 Android application IDs use only letters, digits and underscores, and each part starts with a letter, so a hyphen is
 rejected. iOS bundle identifiers use letters, digits, hyphens and dots, and must not contain underscores. Use the IDs
