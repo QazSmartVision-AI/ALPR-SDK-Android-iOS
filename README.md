@@ -19,7 +19,7 @@ Everything runs on the device, with no network connection.
 ## Sample app screenshots and video
 
 <p align="center">
-  <img src="docs/videos/ios-preview.gif" width="640" alt="iOS demo detecting vehicles and reading license plates in highway traffic"><br>
+  <img src="docs/videos/ios-preview.gif" width="640" alt="Live Camera mode detecting vehicles and reading license plates in highway traffic"><br>
   <em>Recorded in the sample app’s Live Camera mode.</em>
 </p>
 
