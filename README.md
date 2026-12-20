@@ -21,7 +21,7 @@ Everything runs on the device, with no network connection.
 
 <p align="center">
   <a href="https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS/raw/refs/heads/main/docs/videos/ios-demo.mp4"><img src="docs/videos/ios-preview.gif" width="640" alt="iOS demo detecting vehicles and reading license plates in highway traffic"></a><br>
-  <a href="https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS/raw/refs/heads/main/docs/videos/ios-demo.mp4"><strong>Download the full iOS demo video (47 seconds, MP4, 7.2 MB)</strong></a>
+  <a href="https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS/raw/refs/heads/main/docs/videos/ios-demo.mp4"><strong>Download the full iOS demo video (47 seconds, MP4, 28.8 MB)</strong></a>
 </p>
 
 The iOS sample app can read license plates from the live camera or a photo. In the gallery example below, it detects three vehicles and reads one plate.
