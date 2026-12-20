@@ -2,7 +2,7 @@
 
 <img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.AI" width="480">
 
-# Vehicle and License Plate Recognition SDK — Android, iOS
+# Vehicle Recognition SDK — Android, iOS
 
 Detects vehicles and plates, reads the plate text, and can add vehicle colour, make and model, body style and plate country.
 Everything runs on the device, with no network connection.
@@ -12,7 +12,7 @@ Everything runs on the device, with no network connection.
 ![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86__64%20%7C%20x86-blue)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
-[Sample app screenshots and video](#sample-app-screenshots-and-video) · [What's here](#whats-here) · [Options](#options) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Licenses](#licenses)
+[Sample app screenshots and video](#sample-app-screenshots-and-video) · [What's here](#whats-here) · [API](#api) · [Options](#options) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Licenses](#licenses)
 
 </div>
 
@@ -24,8 +24,7 @@ Everything runs on the device, with no network connection.
 </p>
 
 <p align="center">
-  <a href="https://github.com/user-attachments/assets/3ea1dfca-6fab-4c61-8358-170954630c66![Uploading vehicle-sdk_quickstart.png…]()
-"><img src="https://github.com/user-attachments/assets/3ea1dfca-6fab-4c61-8358-170954630c66" width="24%" alt="ALPR Demo home screen with live camera and gallery options"></a>
+  <a href="https://github.com/user-attachments/assets/3ea1dfca-6fab-4c61-8358-170954630c66"><img src="https://github.com/user-attachments/assets/3ea1dfca-6fab-4c61-8358-170954630c66" width="24%" alt="ALPR Demo home screen with live camera and gallery options"></a>
   <a href="https://github.com/user-attachments/assets/7126ef1e-97a5-4157-a2dd-5fd7d959c130"><img src="https://github.com/user-attachments/assets/7126ef1e-97a5-4157-a2dd-5fd7d959c130" width="24%" alt="Gallery result showing three vehicles and plate 7497"></a>
   <a href="https://github.com/user-attachments/assets/639e7b2e-a6b6-441c-80f9-9356434dc7e5"><img src="https://github.com/user-attachments/assets/639e7b2e-a6b6-441c-80f9-9356434dc7e5" width="24%" alt="Vehicle and plate settings with confidence thresholds"></a>
   <a href="https://github.com/user-attachments/assets/bbc2896d-34e2-47ff-9ee7-43f50241f29e"><img src="https://github.com/user-attachments/assets/bbc2896d-34e2-47ff-9ee7-43f50241f29e" width="24%" alt="Quickstart guide with Swift integration code"></a><br>
@@ -40,6 +39,21 @@ Everything runs on the device, with no network connection.
 | `ALPRSDK.xcframework` | Vehicle Recognition SDK for iOS: device (arm64) and simulator (arm64 and x86_64) slices, the models and the labels |
 | [`ALPR-Demo-Android`](https://github.com/QazSmartVision-AI/ALPR-Demo-Android) | Android sample app |
 | [`ALPR-Demo-iOS`](https://github.com/QazSmartVision-AI/ALPR-Demo-iOS) | iOS sample app |
+
+## API
+
+| Call | Android | iOS |
+| --- | --- | --- |
+| Create (checks the license, loads the models) | `Alpr.create(context, license, threads = 4)` | `ALPR(threads: 4, license: license)` |
+| Recognize | `recognize(bitmap, options, thresholds, region)` | `recognize(image, options:, thresholds:, region:)` |
+| Release | `close()` | None: the engine is freed when the object is released |
+
+`recognize` takes a `Bitmap` on Android, and a `UIImage` or `CGImage` on iOS. `options`, `thresholds` and `region` are optional. Call it off the main thread.
+
+The result has `width`, `height`, `processingMs`, `vehicles` and `plates`:
+
+- **Vehicle:** `bounds` on Android, `bbox` on iOS (pixels, in the full image), `score`, and `color`, `makeModel`, `bodyStyle` (each `null` unless its option is on).
+- **Plate:** `bounds` on Android, `bbox` on iOS, `score`, `text`, `recognitionScore`, `meanCharScore`, `minCharScore`, `country`, `region`, `origin`, `needsReview`.
 
 ## Options
 
@@ -63,9 +77,16 @@ Thresholds are an `AlprThresholds` object. Pass your own to change them. If you 
 
 Each value must be between 0 and 1. Otherwise the call throws (`IllegalArgumentException` on Android, `ALPRError.invalidThreshold` on iOS).
 
-Pass an `AlprRegion` to recognize only part of the image. Its four values are fractions of the width and height, from 0 to 1: `left`, `top`, `right`, `bottom`. A vehicle is kept when it intersects the rectangle, and plates are read only from kept vehicles. The rest of the image is not analysed, which saves time on video frames. Boxes stay in full-image pixels. `right` must be greater than `left`, and `bottom` greater than `top`.
+### Region
 
-The plate reader reads Latin-alphabet plates.
+Pass an `AlprRegion(left, top, right, bottom)` to recognize only part of the image. Each value is a fraction (0 to 1) of the width or height.
+
+```kotlin
+val region = AlprRegion(left = 0.2f, top = 0.4f, right = 0.8f, bottom = 1f)
+alpr.recognize(bitmap, region = region)
+```
+
+A vehicle is kept when it intersects the region, and plates are read only from kept vehicles. Boxes stay in full-image pixels. `right` must be greater than `left`, and `bottom` greater than `top`; otherwise the call throws.
 
 ## Requirements
 
@@ -115,6 +136,12 @@ The plate reader reads Latin-alphabet plates.
    val result = alpr.recognize(bitmap, thresholds = AlprThresholds(score = 0.6f, minRecognitionScore = 0.2))
    ```
 
+   To recognize only part of the image, pass an `AlprRegion`. Each value is a fraction (0 to 1) of the width or height:
+
+   ```kotlin
+   val result = alpr.recognize(bitmap, region = AlprRegion(left = 0.2f, top = 0.4f, right = 0.8f, bottom = 1f))
+   ```
+
 ## Get started on iOS
 
 1. Drag `ALPRSDK.xcframework` into your app target and choose **Embed & Sign**. It needs no other libraries.
@@ -133,6 +160,9 @@ The plate reader reads Latin-alphabet plates.
 
    // To change them:
    let strict = try alpr.recognize(photo, thresholds: AlprThresholds(score: 0.6, minRecognitionScore: 0.2))
+
+   // To recognize only part of the image (fractions of width and height, 0 to 1):
+   let part = try alpr.recognize(photo, region: AlprRegion(left: 0.2, top: 0.4, right: 0.8, bottom: 1.0))
 
    for plate in result.plates {
        print(plate.text, plate.country ?? "-")
