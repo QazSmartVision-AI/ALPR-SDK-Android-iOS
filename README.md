@@ -13,7 +13,7 @@ Everything runs on the device, with no network connection.
 ![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86__64%20%7C%20x86-blue)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
-[What's here](#whats-here) · [Options](#options) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Sample app screenshots and video](#sample-app-screenshots-and-video) · [Licenses](#licenses)
+[Sample app screenshots and video](#sample-app-screenshots-and-video) · [What's here](#whats-here) · [Options](#options) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Licenses](#licenses)
 
 </div>
 
