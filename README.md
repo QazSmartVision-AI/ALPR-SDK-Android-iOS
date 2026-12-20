@@ -19,16 +19,16 @@ Everything runs on the device, with no network connection.
 ## Sample app screenshots and video
 
 <p align="center">
-  <img src="docs/videos/ios-preview.gif" width="640" alt="iOS demo detecting vehicles and reading license plates in highway traffic">
+  <img src="docs/videos/ios-preview.gif" width="640" alt="iOS demo detecting vehicles and reading license plates in highway traffic"><br>
+  <em>Recorded in the sample app’s Live Camera mode.</em>
 </p>
-
-The sample app has the same interface across all platforms and can read license plates from a live camera feed or a photo. The gallery example below shows three detected vehicles and one recognized plate.
 
 <p align="center">
   <a href="docs/screenshots/ios-home.png"><img src="docs/screenshots/ios-home.png" width="24%" alt="ALPR Demo home screen with live camera and gallery options"></a>
   <a href="docs/screenshots/ios-gallery.png"><img src="docs/screenshots/ios-gallery.png" width="24%" alt="Gallery result showing three vehicles and plate 7497"></a>
   <a href="docs/screenshots/ios-settings.png"><img src="docs/screenshots/ios-settings.png" width="24%" alt="Vehicle and plate settings with confidence thresholds"></a>
-  <a href="docs/screenshots/ios-quickstart.png"><img src="docs/screenshots/ios-quickstart.png" width="24%" alt="Quickstart guide with Swift integration code"></a>
+  <a href="docs/screenshots/ios-quickstart.png"><img src="docs/screenshots/ios-quickstart.png" width="24%" alt="Quickstart guide with Swift integration code"></a><br>
+  <em>The sample app’s Home, Gallery, Settings, and Quickstart screens.</em>
 </p>
 
 ## What's here
