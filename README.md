@@ -38,10 +38,8 @@ The sample app has the same interface across all platforms and can read license 
 | --- | --- |
 | `alprsdk-release.aar` | Vehicle Recognition SDK for Android: arm64-v8a, armeabi-v7a, x86_64 and x86 native libraries, the models and the labels |
 | `ALPRSDK.xcframework` | Vehicle Recognition SDK for iOS: device (arm64) and simulator (arm64 and x86_64) slices, the models and the labels |
-| `ALPR-Demo-Android` | Android demo app (Git submodule) |
-| `ALPR-Demo-iOS` | iOS demo app (Git submodule) |
-
-Clone the SDK with both demos using `git clone --recurse-submodules https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS.git`. In an existing checkout, pull the latest changes and run `git submodule update --init --recursive`.
+| `ALPR-Demo-Android` | Android sample app |
+| `ALPR-Demo-iOS` | iOS sample app |
 
 ## Options
 
