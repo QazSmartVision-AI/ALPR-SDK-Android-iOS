@@ -13,7 +13,7 @@ Everything runs on the device, with no network connection.
 ![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86__64%20%7C%20x86-blue)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
-[SDK highlights](#sdk-highlights) · [What's here](#whats-here) · [Options](#options) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Sample apps](#sample-apps) · [Licenses](#licenses)
+[What's here](#whats-here) · [Options](#options) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Sample apps](#sample-apps) · [Licenses](#licenses)
 
 </div>
 
@@ -27,19 +27,6 @@ The iOS sample app can read license plates from the live camera or a photo. In t
   <a href="docs/screenshots/ios-settings.png"><img src="docs/screenshots/ios-settings.png" width="24%" alt="Vehicle and plate settings with confidence thresholds"></a>
   <a href="docs/screenshots/ios-quickstart.png"><img src="docs/screenshots/ios-quickstart.png" width="24%" alt="Quickstart guide with Swift integration code"></a>
 </p>
-
-## SDK highlights
-
-- 🚗 **Vehicles and plates.** Finds the vehicles and the plates in a photo or a camera frame, and reads the plate text.
-- 🎛️ **Only what you need.** Detection and plate reading always run. Colour, make and model, body style and plate
-  country are optional, so each one costs time only when you ask for it.
-- 🔍 **Plates inside vehicles.** Keep every plate, or only the plates that sit inside a detected vehicle.
-- ⚡ **Fast.** The models load once. After that, each call runs on the phone, fast enough for the live camera.
-- 🔒 **Private and offline.** Images never leave the device. There's no server and no network connection to depend on.
-- 🧩 **Easy to integrate.** One AAR on Android or one XCFramework on iOS, with no other dependencies. A small API
-  that you call from Kotlin, Java or Swift.
-- 📱 **Wide device support.** Android 7.0 (API 24) or later, and iOS 16 or later on iPhone and iPad. The Android
-  library also includes x86 and x86_64 for emulators.
 
 ## What's here
 
