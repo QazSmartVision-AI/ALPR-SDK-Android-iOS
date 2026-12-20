@@ -2,9 +2,8 @@
 
 <img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.AI" width="480">
 
-# Vehicle Recognition SDK — Android, iOS
+# Vehicle and License Plate Recognition SDK — Android, iOS
 
-**Vehicle and license plate recognition for Android and iOS.**<br>
 Detects vehicles and plates, reads the plate text, and can add vehicle colour, make and model, body style and plate country.
 Everything runs on the device, with no network connection.
 
