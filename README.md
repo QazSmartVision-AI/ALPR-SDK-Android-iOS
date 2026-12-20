@@ -17,6 +17,17 @@ Everything runs on the device, with no network connection.
 
 </div>
 
+## Sample apps
+
+The iOS sample app can read license plates from the live camera or a photo. In the gallery example below, it detects three vehicles and reads one plate.
+
+<p align="center">
+  <a href="docs/screenshots/ios-home.png"><img src="docs/screenshots/ios-home.png" width="24%" alt="ALPR Demo home screen with live camera and gallery options"></a>
+  <a href="docs/screenshots/ios-gallery.png"><img src="docs/screenshots/ios-gallery.png" width="24%" alt="Gallery result showing three vehicles and plate 7497"></a>
+  <a href="docs/screenshots/ios-settings.png"><img src="docs/screenshots/ios-settings.png" width="24%" alt="Vehicle and plate settings with confidence thresholds"></a>
+  <a href="docs/screenshots/ios-quickstart.png"><img src="docs/screenshots/ios-quickstart.png" width="24%" alt="Quickstart guide with Swift integration code"></a>
+</p>
+
 ## SDK highlights
 
 - 🚗 **Vehicles and plates.** Finds the vehicles and the plates in a photo or a camera frame, and reads the plate text.
