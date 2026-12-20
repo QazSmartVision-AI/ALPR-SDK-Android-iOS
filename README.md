@@ -63,6 +63,8 @@ Thresholds are an `AlprThresholds` object. Pass your own to change them. If you 
 
 Each value must be between 0 and 1. Otherwise the call throws (`IllegalArgumentException` on Android, `ALPRError.invalidThreshold` on iOS).
 
+Pass an `AlprRegion` to recognize only part of the image. Its four values are fractions of the width and height, from 0 to 1: `left`, `top`, `right`, `bottom`. A vehicle is kept when it intersects the rectangle, and plates are read only from kept vehicles. The rest of the image is not analysed, which saves time on video frames. Boxes stay in full-image pixels. `right` must be greater than `left`, and `bottom` greater than `top`.
+
 The plate reader reads Latin-alphabet plates.
 
 ## Requirements
