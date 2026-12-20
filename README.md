@@ -37,8 +37,8 @@ Everything runs on the device, with no network connection.
 | --- | --- |
 | `alprsdk-release.aar` | Vehicle Recognition SDK for Android: arm64-v8a, armeabi-v7a, x86_64 and x86 native libraries, the models and the labels |
 | `ALPRSDK.xcframework` | Vehicle Recognition SDK for iOS: device (arm64) and simulator (arm64 and x86_64) slices, the models and the labels |
-| `ALPR-Demo-Android` | Android sample app |
-| `ALPR-Demo-iOS` | iOS sample app |
+| [`ALPR-Demo-Android`](https://github.com/QazSmartVision-AI/ALPR-Demo-Android) | Android sample app |
+| [`ALPR-Demo-iOS`](https://github.com/QazSmartVision-AI/ALPR-Demo-iOS) | iOS sample app |
 
 ## Options
 
