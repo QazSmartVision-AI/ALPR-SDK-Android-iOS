@@ -23,7 +23,7 @@ Everything runs on the device, with no network connection.
   <img src="docs/videos/ios-preview.gif" width="640" alt="iOS demo detecting vehicles and reading license plates in highway traffic">
 </p>
 
-All sample apps share the same interface and can read license plates from a live camera feed or a photo. The gallery example below shows three detected vehicles and one recognized plate.
+Sample app
 
 <p align="center">
   <a href="docs/screenshots/ios-home.png"><img src="docs/screenshots/ios-home.png" width="24%" alt="ALPR Demo home screen with live camera and gallery options"></a>
