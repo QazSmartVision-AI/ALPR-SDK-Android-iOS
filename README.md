@@ -35,8 +35,8 @@ Everything runs on the device, with no network connection.
 
 | Path | Contents |
 | --- | --- |
-| `alprsdk-release.aar` | Vehicle Recognition SDK for Android: arm64-v8a, armeabi-v7a, x86_64 and x86 native libraries, the models and the labels |
-| `ALPRSDK.xcframework` | Vehicle Recognition SDK for iOS: device (arm64) and simulator (arm64 and x86_64) slices, the models and the labels |
+| `qsvalpr.aar` | Vehicle Recognition SDK for Android: arm64-v8a, armeabi-v7a, x86_64 and x86 native libraries, the models and the labels |
+| `qsvalpr.xcframework` | Vehicle Recognition SDK for iOS: device (arm64) and simulator (arm64 and x86_64) slices, the models and the labels |
 | [`ALPR-Demo-Android`](https://github.com/QazSmartVision-AI/ALPR-Demo-Android) | Android sample app |
 | [`ALPR-Demo-iOS`](https://github.com/QazSmartVision-AI/ALPR-Demo-iOS) | iOS sample app |
 
@@ -46,9 +46,12 @@ Everything runs on the device, with no network connection.
 | --- | --- | --- |
 | Create (checks the license, loads the models) | `Alpr.create(context, license, threads = 4)` | `ALPR(threads: 4, license: license)` |
 | Recognize | `recognize(bitmap, options, thresholds, region)` | `recognize(image, options:, thresholds:, region:)` |
+| Recognize a camera frame | `recognizeYuv420(frame, rotation, mirror, options, thresholds, region)` | — |
 | Release | `close()` | None: the engine is freed when the object is released |
 
 `recognize` takes a `Bitmap` on Android, and a `UIImage` or `CGImage` on iOS. `options`, `thresholds` and `region` are optional. Call it off the main thread.
+
+On Android, `recognizeYuv420` takes a `YuvFrame`: the Y, U and V planes of a YUV 4:2:0 camera frame with their row and pixel strides, as CameraX's `ImageProxy` gives them. The SDK converts the frame itself, in native code, so the live camera doesn't need to build a bitmap. `rotation` (0, 90, 180 or 270 degrees) and `mirror` turn the frame upright first; boxes in the result are in the upright frame's pixels.
 
 The result has `width`, `height`, `processingMs`, `vehicles` and `plates`:
 
@@ -103,12 +106,12 @@ A vehicle is kept when it intersects the region, and plates are read only from k
 
 ## Get started on Android
 
-1. Copy `alprsdk-release.aar` into your app, for example into `libs/`, and add it as a dependency. The AAR needs no
+1. Copy `qsvalpr.aar` into your app, for example into `libs/`, and add it as a dependency. The AAR needs no
    other libraries:
 
    ```groovy
    dependencies {
-       implementation files('libs/alprsdk-release.aar')
+       implementation files('libs/qsvalpr.aar')
    }
    ```
 
@@ -144,7 +147,7 @@ A vehicle is kept when it intersects the region, and plates are read only from k
 
 ## Get started on iOS
 
-1. Drag `ALPRSDK.xcframework` into your app target and choose **Embed & Sign**. It needs no other libraries.
+1. Drag `qsvalpr.xcframework` into your app target and choose **Embed & Sign**. It needs no other libraries.
 
 2. Create one `ALPR`, reuse it, and call it off the main thread:
 
