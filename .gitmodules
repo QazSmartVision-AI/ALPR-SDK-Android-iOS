@@ -4,3 +4,15 @@
 [submodule "ALPR-Demo-iOS"]
 	path = ALPR-Demo-iOS
 	url = https://github.com/QazSmartVision-AI/ALPR-Demo-iOS.git
+[submodule "ALPR-Demo-Flutter"]
+	path = ALPR-Demo-Flutter
+	url = https://github.com/QazSmartVision-AI/ALPR-Demo-Flutter.git
+[submodule "ALPR-Demo-Ionic-Cordova"]
+	path = ALPR-Demo-Ionic-Cordova
+	url = https://github.com/QazSmartVision-AI/ALPR-Demo-Ionic-Cordova.git
+[submodule "ALPR-Demo-MAUI"]
+	path = ALPR-Demo-MAUI
+	url = https://github.com/QazSmartVision-AI/ALPR-Demo-MAUI.git
+[submodule "ALPR-Demo-React-Native"]
+	path = ALPR-Demo-React-Native
+	url = https://github.com/QazSmartVision-AI/ALPR-Demo-React-Native.git

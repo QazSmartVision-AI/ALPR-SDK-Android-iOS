@@ -39,6 +39,12 @@ Everything runs on the device, with no network connection.
 | `qsvalpr.xcframework` | Vehicle Recognition SDK for iOS: device (arm64) and simulator (arm64 and x86_64) slices, the models and the labels |
 | [`ALPR-Demo-Android`](https://github.com/QazSmartVision-AI/ALPR-Demo-Android) | Android sample app |
 | [`ALPR-Demo-iOS`](https://github.com/QazSmartVision-AI/ALPR-Demo-iOS) | iOS sample app |
+| [`ALPR-Demo-Flutter`](https://github.com/QazSmartVision-AI/ALPR-Demo-Flutter) | Flutter sample app and plugin |
+| [`ALPR-Demo-Ionic-Cordova`](https://github.com/QazSmartVision-AI/ALPR-Demo-Ionic-Cordova) | Ionic sample app and Cordova plugin |
+| [`ALPR-Demo-MAUI`](https://github.com/QazSmartVision-AI/ALPR-Demo-MAUI) | .NET MAUI sample app and SDK binding |
+| [`ALPR-Demo-React-Native`](https://github.com/QazSmartVision-AI/ALPR-Demo-React-Native) | React Native sample app and TypeScript package |
+
+The sample apps are Git submodules. After cloning this repository, run `git submodule update --init --recursive` to download all six demos.
 
 ## API
 
