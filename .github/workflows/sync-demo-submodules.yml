@@ -2,8 +2,9 @@ name: Sync demo submodules
 
 on:
   workflow_dispatch:
+  # Demo pushes dispatch this workflow. Reconcile once a day if a notification is missed.
   schedule:
-    - cron: '2-59/5 * * * *'
+    - cron: '17 3 * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/sync-demo-submodules.yml']
